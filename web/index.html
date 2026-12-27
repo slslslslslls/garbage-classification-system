@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基于传统机器学习的垃圾分类识别系统 · 课程演示</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --bg:#f4f7f5; --card:#ffffff; --ink:#1f2d26; --sub:#5b6b62; --line:#e3ece7;
+    --green:#2f9e6e; --green-d:#1f7a52; --teal:#2aa198; --amber:#e8a13a; --red:#d96459;
+    --shadow:0 2px 14px rgba(31,122,82,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header.hero{background:linear-gradient(135deg,#1f7a52 0%,#2aa198 100%);color:#fff;padding:46px 0 36px}
+  header.hero h1{font-size:30px;font-weight:700;letter-spacing:.5px}
+  header.hero p.sub{margin-top:10px;font-size:15px;opacity:.92;max-width:760px}
+  .badges{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+  .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 14px;font-size:13px}
+  nav.tabs{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  nav.tabs .wrap{display:flex;flex-wrap:wrap;gap:4px}
+  nav.tabs a{display:block;padding:13px 16px;font-size:14px;color:var(--sub);text-decoration:none;border-bottom:2px solid transparent}
+  nav.tabs a:hover,nav.tabs a.active{color:var(--green-d);border-bottom-color:var(--green)}
+  section{padding:34px 0 10px}
+  h2.sec{font-size:22px;font-weight:700;color:var(--green-d);margin-bottom:6px}
+  p.lead{color:var(--sub);font-size:14px;margin-bottom:18px}
+  .grid{display:grid;gap:18px}
+  .cards-4{grid-template-columns:repeat(4,1fr)}
+  .cards-3{grid-template-columns:repeat(3,1fr)}
+  .cards-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+  .metric{text-align:center}
+  .metric .num{font-size:30px;font-weight:700;color:var(--green-d)}
+  .metric .lbl{font-size:13px;color:var(--sub);margin-top:4px}
+  .metric .note{font-size:12px;color:#8aa095;margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:center}
+  th{color:var(--green-d);font-weight:600;background:#f3f9f6}
+  td.name{text-align:left}
+  .chart{width:100%;height:330px}
+  .chart-sm{width:100%;height:300px}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:11px 0}
+  .bar-label{width:118px;font-size:13px;text-align:right;color:var(--ink);flex:none}
+  .bar-track{flex:1;background:#eef4f1;border-radius:6px;height:18px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:6px}
+  .bar-val{width:72px;font-size:12px;color:var(--sub);flex:none;font-variant-numeric:tabular-nums}
+  .metric-btn{background:#f3f9f6;border:1px solid var(--line);color:var(--green-d);border-radius:8px;padding:6px 13px;font-size:13px;cursor:pointer}
+  .metric-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+  .figure{margin:16px 0}
+  .figure img{width:100%;border-radius:10px;border:1px solid var(--line)}
+  .fig-cap{font-size:12.5px;color:var(--sub);margin-top:6px;text-align:center}
+  .principle{border-top:3px solid var(--green)}
+  .principle h3{font-size:16px;color:var(--green-d);margin-bottom:8px}
+  .principle .tag{display:inline-block;font-size:12px;background:#eef6f1;color:var(--green-d);border-radius:6px;padding:2px 8px;margin-right:6px}
+  .principle ul{margin:8px 0 0 18px;font-size:13.5px;color:var(--ink)}
+  .principle li{margin:5px 0}
+  .demo-box{border:1.5px dashed var(--teal);border-radius:14px;padding:26px;text-align:center;background:#f7fbfa}
+  .demo-box .up{font-size:14px;color:var(--sub)}
+  #drop{margin:16px auto;max-width:360px;border:1px solid var(--line);border-radius:12px;padding:26px;background:#fff}
+  #drop .hint{color:#8aa095;font-size:13px}
+  #preview{max-width:100%;max-height:220px;border-radius:10px;margin-top:10px}
+  .tip{background:#fff8ec;border-left:3px solid var(--amber);padding:12px 14px;border-radius:8px;font-size:13px;color:#7a6533;margin:14px 0}
+  .map-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .map-card{border:1px solid var(--line);border-radius:12px;padding:16px}
+  .map-card h4{font-size:15px;margin-bottom:6px}
+  .map-card p{font-size:12.5px;color:var(--sub)}
+  footer{padding:28px 0 40px;color:#8aa095;font-size:12.5px;text-align:center}
+  @media(max-width:860px){.cards-4,.cards-3,.cards-2,.map-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>基于传统机器学习的垃圾分类识别系统</h1>
+    <p class="sub">面向课程演示的传统机器学习图像分类项目：10 个细分类别、4685 张样本，提取 HOG 方向梯度直方图与 HSV 颜色统计共 630 维手工特征，在 9 种经典分类器上做交叉验证与独立测试集评估，并结合复习资料梳理模型原理、评估指标与典型错误分析。</p>
+    <div class="badges">
+      <span class="badge">10 类 · 4685 张图片</span>
+      <span class="badge">HOG + HSV 630 维特征</span>
+      <span class="badge">9 种传统分类器对比</span>
+      <span class="badge">5 折交叉验证 + 独立测试集</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <a href="#overview" class="active">概览</a>
+    <a href="#dataset">数据集与特征</a>
+    <a href="#compare">模型对比</a>
+    <a href="#principle">模型原理</a>
+    <a href="#demo">识别演示</a>
+    <a href="#analysis">结果分析</a>
+  </div>
+</nav>
+
+<section id="overview">
+  <div class="wrap">
+    <h2 class="sec">项目概览</h2>
+    <p class="lead">本项目以传统机器学习方法完成垃圾图像的多分类任务，流程为：图像预处理 → HOG/HSV 手工特征提取 → 分类器训练与评估 → 四大类映射与投放建议。下表汇总独立测试集上表现最优的两类模型。</p>
+    <div class="grid cards-3">
+      <div class="card metric">
+        <div class="num">0.6992</div>
+        <div class="lbl">随机森林 · 测试准确率</div>
+        <div class="note">宏 F1 0.5984 · 宏 AUC 0.9374</div>
+      </div>
+      <div class="card metric">
+        <div class="num">0.6760</div>
+        <div class="lbl">RBF-SVM · 测试准确率</div>
+        <div class="note">宏 F1 0.5979 · 宏 AUC 0.8946</div>
+      </div>
+      <div class="card metric">
+        <div class="num">9</div>
+        <div class="lbl">对比的传统分类器</div>
+        <div class="note">线性 / 判别 / 概率 / 树 / 核方法 / 集成</div>
+      </div>
+    </div>
+    <div class="tip">说明：本页面为静态课程演示，图表与指标均来自离线实验结果；识别演示区不接入实时模型，仅展示上传流程与示例结果。最优模型随机森林与 RBF-SVM 经 McNemar 检验，差异不显著（p=0.243），二者处于同一量级。</div>
+  </div>
+</section>
+
+<section id="dataset">
+  <div class="wrap">
+    <h2 class="sec">数据集与特征</h2>
+    <p class="lead">数据集共 10 个细分类别、4685 张图片，对齐国内现行主流四大类。传统基线按分层 70/15/15 划分：训练 2819、验证 604、测试 605（普通样本，不含困难增强变体）。</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>英文类别</th><th>中文名称</th><th>数量</th><th>所属四大类</th></tr></thead>
+        <tbody id="cat-table"></tbody>
+      </table>
+    </div>
+    <div class="grid cards-2" style="margin-top:18px">
+      <div class="figure">
+        <img src="assets/distribution.png" alt="十类样本数量分布">
+        <div class="fig-cap">图 1　十类垃圾样本数量分布（类别不均衡明显）</div>
+      </div>
+      <div class="figure">
+        <img src="assets/tsne.png" alt="特征空间 t-SNE 可视化">
+        <div class="fig-cap">图 2　630 维手工特征在特征空间的 t-SNE 降维聚类可视化</div>
+      </div>
+    </div>
+    <div class="grid cards-2" style="margin-top:18px">
+      <div class="card">
+        <h3 style="font-size:15px;color:var(--green-d);margin-bottom:8px">HOG 方向梯度直方图（576 维）</h3>
+        <p style="font-size:13.5px;color:var(--sub)">图像缩放至 128×128 转灰度，计算 Sobel 梯度幅值与方向；按 16×16 像素划分 cell，统计 9 个无符号方向直方图；相邻 2×2 cell 组成 block 做 L2 归一化。HOG 描述局部边缘形状与朝向分布，对整体光照变化不敏感。</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;color:var(--green-d);margin-bottom:8px">HSV 颜色统计（54 维）</h3>
+        <p style="font-size:13.5px;color:var(--sub)">图像缩放至 96×96 转 HSV 空间，H/S/V 三通道各取 16 个 bin 归一化颜色直方图（48 维），再拼接三通道均值与标准差（6 维）。颜色特征补充材质与类别的颜色线索。两类特征拼接为 630 维向量。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <div class="wrap">
+    <h2 class="sec">模型对比与训练曲线</h2>
+    <p class="lead">在同一特征、同一划分上对比 9 种传统分类器。交叉验证在 2819 张训练样本上做 5 折分层验证；测试列为 605 张独立测试集。AUC 为逐类二分类 AUC 的宏平均（macro-OvR）。</p>
+    <div class="card">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
+        <strong style="font-size:14px">测试集指标：</strong>
+        <button class="metric-btn active" data-metric="test_acc">准确率</button>
+        <button class="metric-btn" data-metric="test_f1">宏平均 F1</button>
+        <button class="metric-btn" data-metric="test_auc">宏平均 AUC</button>
+      </div>
+      <div id="chart-compare" class="chart"></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <table>
+        <thead><tr><th>分类器</th><th>5 折 CV 准确率</th><th>CV 宏 F1</th><th>测试准确率</th><th>测试宏 F1</th><th>测试宏 AUC</th><th>耗时(s)</th></tr></thead>
+        <tbody id="model-table"></tbody>
+      </table>
+    </div>
+    <div class="grid cards-2" style="margin-top:18px">
+      <div class="figure">
+        <img src="assets/depth_curve.png" alt="决策树深度与过拟合曲线">
+        <div class="fig-cap">图 3　决策树最大深度与训练/验证准确率：深度 10 处验证准确率达峰 0.4768，继续加深后回落（过拟合）</div>
+      </div>
+      <div class="card" style="align-self:center">
+        <h3 style="font-size:15px;color:var(--green-d);margin-bottom:8px">过拟合观察</h3>
+        <p style="font-size:13.5px;color:var(--sub)">随最大深度增大，训练准确率持续上升（深度 15 达 0.9564），验证准确率在深度 10 处见顶后回落，说明单棵决策树在深生长时记住了训练样本细节、泛化变差。这也是本项目最终选择随机森林（多棵树 Bagging 降低方差）而非单棵深决策树的原因。</p>
+      </div>
+    </div>
+    <div class="grid cards-2">
+      <div class="figure">
+        <img src="assets/cm_rf.png" alt="随机森林混淆矩阵">
+        <div class="fig-cap">图 4　随机森林测试集混淆矩阵（行归一化）</div>
+      </div>
+      <div class="figure">
+        <img src="assets/cm_rbf.png" alt="RBF-SVM 混淆矩阵">
+        <div class="fig-cap">图 5　RBF-SVM 测试集混淆矩阵（行归一化）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="principle">
+  <div class="wrap">
+    <h2 class="sec">模型原理（对应课程复习资料）</h2>
+    <p class="lead">本项目用到的传统分类器与课程章节一一对应，下列要点提炼自机器学习复习笔记，用于说明各方法的判别思路与本项目中的作用。</p>
+    <div class="grid cards-2">
+      <div class="card principle">
+        <h3>模型评估与选择 <span class="tag">第 2 章</span></h3>
+        <ul>
+          <li>泛化误差是未见样本上的误差，模型评估真正关心的是泛化能力，而不是训练误差。</li>
+          <li>评估方法：留出法、k 折交叉验证、自助法（bootstrap）；本项目采用 5 折分层交叉验证 + 独立测试集。</li>
+          <li>性能度量：准确率、查准率 P、查全率 R、F1（P 与 R 的调和平均）、ROC-AUC；类别不均衡时结合宏 F1 与混淆矩阵判断少数类表现。</li>
+          <li>模型比较用统计检验：两学习器配对比较用 McNemar 检验；测试性能不等于泛化性能，且受测试集与算法随机性影响。</li>
+          <li>泛化误差可分解为偏差 + 方差 + 噪声：训练不足偏差主导，训练充分后方差主导。</li>
+        </ul>
+      </div>
+      <div class="card principle">
+        <h3>线性模型 <span class="tag">第 3 章</span></h3>
+        <ul>
+          <li>基本形式 f(x)=wᵀx+b，简单、可解释，既可回归也可分类。</li>
+          <li>对数几率回归（逻辑回归）：用 Sigmoid 把线性输出映射到 (0,1)，输出近似类别概率，虽名为回归实为分类算法。</li>
+          <li>LDA 线性判别分析：把样本投影到直线，使同类投影点尽量近、异类尽量远，优化广义瑞利商，也是一种监督降维。</li>
+          <li>多分类拆解：OvO 一对一、OvR 一对其余；类别不平衡常用过采样、欠采样、阈值移动与再缩放处理。</li>
+        </ul>
+      </div>
+      <div class="card principle">
+        <h3>决策树 <span class="tag">第 4 章</span></h3>
+        <ul>
+          <li>每个内部结点对应一个属性测试，分支对应取值结果，叶结点给出预测类别；核心是每步选最优划分属性。</li>
+          <li>划分准则：ID3 信息增益、C4.5 增益率、CART 基尼指数。</li>
+          <li>剪枝防过拟合：预剪枝提前终止生长，训练开销小但可能欠拟合；后剪枝先生成完全树再回剪，泛化通常更优。</li>
+          <li>本项目单棵 CART 决策树表现最弱（测试宏 F1 0.3951），且随树深增大出现明显过拟合（见图 3）。</li>
+        </ul>
+      </div>
+      <div class="card principle">
+        <h3>支持向量机 <span class="tag">第 6 章</span></h3>
+        <ul>
+          <li>在样本空间寻找最大间隔超平面，间隔越宽对扰动越鲁棒；落在边界上的样本称支持向量。</li>
+          <li>对偶问题与预测式只涉及样本内积，因此可用核函数把样本隐式映射到高维空间，解决非线性可分；常用线性核、RBF 高斯核。</li>
+          <li>软间隔引入松弛变量 ξ 与惩罚参数 C，允许少量样本违反约束；由 KKT 条件，模型最终只与支持向量有关，解具有稀疏性。</li>
+          <li>本项目 RBF-SVM 是表现第二的模型（测试准确率 0.6760、宏 F1 0.5979）。</li>
+        </ul>
+      </div>
+      <div class="card principle">
+        <h3>贝叶斯分类器 <span class="tag">第 7 章</span></h3>
+        <ul>
+          <li>基于贝叶斯定理 P(c|x)=P(c)·P(x|c)/P(x)：先验 P(c)、类条件概率 P(x|c)、证据因子 P(x)。</li>
+          <li>判别式模型直接建模 P(c|x)（决策树、SVM、kNN）；生成式模型先建模联合分布 P(x,c)（朴素贝叶斯）。</li>
+          <li>朴素贝叶斯采用属性条件独立性假设，把联合概率拆成各属性条件概率连乘；拉普拉斯修正避免某属性值未出现时概率为 0。</li>
+          <li>本项目高斯朴素贝叶斯作为概率模型对照，测试宏 F1 0.4574。</li>
+        </ul>
+      </div>
+      <div class="card principle">
+        <h3>集成学习 <span class="tag">第 8 章</span></h3>
+        <ul>
+          <li>集成要求个体学习器“好而不同”：既有一定准确性，又有多样性，结合后优势互补、减少整体错误。</li>
+          <li>Bagging：自助有放回采样，多个基学习器并行训练、投票聚合，主要降低方差；随机森林以决策树为基学习器，再引入随机属性选择。</li>
+          <li>Boosting：串行生成，提高前一轮错分样本权重，弱分类器按误差加权组合，主要降低偏差；AdaBoost 是代表。</li>
+          <li>本项目随机森林为最优模型（准确率 0.6992）；AdaBoost 在本数据上未超过随机森林。</li>
+        </ul>
+      </div>
+      <div class="card principle">
+        <h3>聚类与特征可视化 <span class="tag">第 9 章</span></h3>
+        <ul>
+          <li>聚类是无监督学习：把无标记样本划分为若干簇，要求簇内相似度高、簇间相似度低。</li>
+          <li>本项目用 t-SNE 对 630 维手工特征做降维可视化（图 2），辅助观察各类别在特征空间的聚拢与重叠情况。</li>
+          <li>聚类结果好坏无绝对标准，取决于使用目标；这里仅作为特征分布的探查手段，不参与最终分类。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2 class="sec">垃圾识别演示</h2>
+    <p class="lead">完整在线系统为 Gradio 应用（本地运行后浏览器访问）。本静态页面演示前端交互流程与分类结果映射；页面不接入实时模型，上传图片仅作本地预览，预测结果以离线测试集评估为准。</p>
+    <div class="demo-box">
+      <div class="up">上传一张垃圾图片（仅在本机浏览器预览，不会上传服务器）</div>
+      <div id="drop">
+        <input type="file" id="file-input" accept="image/*" hidden>
+        <button id="btn-pick" style="background:var(--green);color:#fff;border:none;border-radius:10px;padding:10px 22px;font-size:14px;cursor:pointer">选择图片</button>
+        <div class="hint" style="margin-top:8px">识别流程：图像预处理 → 提取 HOG + HSV 630 维特征 → 分类器预测 10 类 → 映射四大类与投放建议</div>
+        <img id="preview" alt="预览" style="display:none">
+      </div>
+      <div class="tip" style="text-align:left">离线典型结果（随机森林，测试集）：可回收物中纸张召回较高（0.9579）；有害药品类在传统手工特征下召回偏低，是后续优化重点。下表为 10 个模型类别到国内四大类的映射。</div>
+    </div>
+    <div class="map-grid" style="margin-top:18px" id="map-grid"></div>
+  </div>
+</section>
+
+<section id="analysis">
+  <div class="wrap">
+    <h2 class="sec">结果分析与局限</h2>
+    <div class="grid cards-2" style="margin-top:8px">
+      <div class="card">
+        <h3 style="font-size:15px;color:var(--green-d);margin-bottom:10px">外部实拍评估（52 张，未见训练集）</h3>
+        <table>
+          <thead><tr><th>模型</th><th>整体正确</th><th>见过类别</th><th>未见类别</th></tr></thead>
+          <tbody>
+            <tr><td class="name">随机森林</td><td>9/52 = 0.1731</td><td>5/26 = 0.1923</td><td>4/26 = 0.1538</td></tr>
+            <tr><td class="name">RBF-SVM</td><td>12/52 = 0.2308</td><td>5/26 = 0.1923</td><td>7/26 = 0.2692</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:var(--sub);margin-top:10px">外部实拍与训练摆拍存在明显域偏移，两张模型在真实杂乱场景下整体正确率都偏低，泛化仍有较大提升空间。</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;color:var(--green-d);margin-bottom:10px">配对显著性检验（McNemar）</h3>
+        <table>
+          <thead><tr><th>对比</th><th>统计量</th><th>p 值</th><th>结论</th></tr></thead>
+          <tbody>
+            <tr><td class="name">RF vs 逻辑回归</td><td>69.88</td><td>≈ 0</td><td>显著更优</td></tr>
+            <tr><td class="name">RF vs 决策树</td><td>100.12</td><td>≈ 0</td><td>显著更优</td></tr>
+            <tr><td class="name">RF vs RBF-SVM</td><td>1.36</td><td>0.2430</td><td>差异不显著</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:12.5px;color:var(--sub);margin-top:10px">随机森林相对线性/树基模型有显著优势，但与 RBF-SVM 处于同一水平。</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3 style="font-size:15px;color:var(--green-d);margin-bottom:8px">主要错误与局限</h3>
+      <ul style="margin-left:18px;font-size:13.5px">
+        <li><strong>少数类与难分类：</strong>废药品类在随机森林、RBF-SVM 上召回均为 0；织物、厨余、金属等类别召回偏低，与样本量少、类别不均衡有关。</li>
+        <li><strong>手工特征区分度有限：</strong>HOG+HSV 擅长形状边缘与整体颜色，对细粒度材质、复杂背景下的小物体和遮挡区分不足。</li>
+        <li><strong>域偏移：</strong>训练图多为干净摆拍，真实实拍背景杂乱、光照与角度多变，导致外部实拍正确率明显低于测试集。</li>
+        <li><strong>改进方向：</strong>补充少数类与真实场景样本、类别加权/重采样、对比更丰富的特征与模型组合，并在独立回归集上持续验证。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">本页面为机器学习课程项目静态演示 · 传统机器学习口径（HOG+HSV 手工特征 + 9 种经典分类器）· 指标均来自离线实验结果</div>
+</footer>
+<script>
+var models = [
+  {name:"逻辑回归",      cvAcc:"0.5087±0.0159", cvF1:0.4602, cvAuc:0.8558, testAcc:0.4959, testF1:0.4578, testAuc:0.8807, sec:0.2},
+  {name:"LDA（收缩）",   cvAcc:"0.5676±0.0180", cvF1:0.5186, cvAuc:0.8877, testAcc:0.6149, testF1:0.5756, testAuc:0.9150, sec:0.2},
+  {name:"高斯朴素贝叶斯", cvAcc:"0.4619±0.0212", cvF1:0.4238, cvAuc:0.8161, testAcc:0.4876, testF1:0.4574, testAuc:0.8507, sec:0.0},
+  {name:"决策树（CART）", cvAcc:"0.4328±0.0302", cvF1:0.3802, cvAuc:0.6576, testAcc:0.4579, testF1:0.3951, testAuc:0.6671, sec:1.2},
+  {name:"kNN（k=5）",    cvAcc:"0.5193±0.0113", cvF1:0.4610, cvAuc:0.8066, testAcc:0.6000, testF1:0.5307, testAuc:0.8324, sec:0.0},
+  {name:"线性 SVM",      cvAcc:"0.4445±0.0107", cvF1:0.3992, cvAuc:0.8008, testAcc:0.4893, testF1:0.4360, testAuc:0.8396, sec:26.2},
+  {name:"RBF-SVM",       cvAcc:"0.6063±0.0165", cvF1:0.5305, cvAuc:0.8732, testAcc:0.6760, testF1:0.5979, testAuc:0.8946, sec:1.2},
+  {name:"随机森林",       cvAcc:"0.6141±0.0113", cvF1:0.5157, cvAuc:0.9134, testAcc:0.6992, testF1:0.5984, testAuc:0.9374, sec:4.5},
+  {name:"AdaBoost",      cvAcc:"0.4420±0.0382", cvF1:0.3833, cvAuc:0.8216, testAcc:0.4430, testF1:0.3792, testAuc:0.8038, sec:12.5}
+];
+
+var categories = [
+  {en:"cardboard",   cn:"纸板",               n:409, cat:"可回收物"},
+  {en:"paper",       cn:"纸张",               n:665, cat:"可回收物"},
+  {en:"plastic",     cn:"塑料",               n:746, cat:"可回收物"},
+  {en:"glass",       cn:"玻璃",               n:501, cat:"可回收物"},
+  {en:"metal",       cn:"金属",               n:468, cat:"可回收物"},
+  {en:"clothes",     cn:"织物/旧衣鞋包",      n:270, cat:"可回收物"},
+  {en:"food_waste",  cn:"厨余垃圾",           n:215, cat:"厨余垃圾"},
+  {en:"battery",     cn:"电池",               n:475, cat:"有害 / 其他（按类型）"},
+  {en:"medicine",    cn:"废药品/药品包装",    n:163, cat:"有害垃圾"},
+  {en:"trash",       cn:"其他垃圾",           n:628, cat:"其他垃圾"}
+];
+
+var categoryGuide = {
+  "cardboard":"废纸类：纸箱、纸板箱、书本等，清洁压扁后投可回收物桶。",
+  "paper":"报纸、书本、打印纸等，保持干燥清洁后投可回收物桶。",
+  "plastic":"干净塑料瓶、塑料盒、包装袋，清空冲洗后投可回收物桶；被油污污染无法清洗的归其他垃圾。",
+  "glass":"玻璃瓶、玻璃杯等，轻放避免破碎，投可回收物桶。",
+  "metal":"易拉罐、铁皮、铝制品等，清空残留后投可回收物桶。",
+  "clothes":"干净旧衣、毛巾、包包、旧鞋等，清洗干燥后投旧衣回收箱或可回收物桶。",
+  "food_waste":"剩菜剩饭、菜叶果皮、小骨头、茶叶渣、蛋壳等；去除包装并沥干后投厨余垃圾。",
+  "battery":"充电/纽扣/蓄电池等含重金属，属有害垃圾；普通一次性干电池多数城市归其他垃圾，以当地标准为准。",
+  "medicine":"过期药片、胶囊、药板、药瓶及药品包装盒，投有害垃圾收集容器或药品回收点。",
+  "trash":"污染纸巾、尿不湿、烟蒂、陶瓷碎片、污染餐盒/餐具等，投其他垃圾（干垃圾）桶。"
+};
+
+(function(){
+  var tb = document.getElementById("cat-table");
+  var html = "";
+  categories.forEach(function(c){
+    html += "<tr><td class='name'>"+c.en+"</td><td>"+c.cn+"</td><td>"+c.n+"</td><td>"+c.cat+"</td></tr>";
+  });
+  html += "<tr><td class='name'><strong>合计</strong></td><td>—</td><td><strong>4685</strong></td><td>—</td></tr>";
+  tb.innerHTML = html;
+})();
+
+(function(){
+  var tb = document.getElementById("model-table");
+  var html = "";
+  models.forEach(function(m){
+    html += "<tr><td class='name'>"+m.name+"</td><td>"+m.cvAcc+"</td><td>"+m.cvF1.toFixed(4)+
+      "</td><td>"+m.testAcc.toFixed(4)+"</td><td>"+m.testF1.toFixed(4)+
+      "</td><td>"+m.testAuc.toFixed(4)+"</td><td>"+m.sec+"</td></tr>";
+  });
+  tb.innerHTML = html;
+})();
+
+(function(){
+  var grid = document.getElementById("map-grid");
+  var html = "";
+  categories.forEach(function(c){
+    html += "<div class='map-card'><h4>"+c.cn+" <span style='font-weight:400;font-size:12px;color:#8aa095'>("+c.en+")</span></4>"+
+      "<p><strong>"+c.cat+"</strong> · "+categoryGuide[c.en]+"</p></div>";
+  });
+  grid.innerHTML = html;
+})();
+
+var metricMap = {
+  test_acc:{key:"testAcc", max:0.8},
+  test_f1:{key:"testF1", max:0.7},
+  test_auc:{key:"testAuc", max:1.0}
+};
+function renderChart(metric){
+  var m = metricMap[metric];
+  var box = document.getElementById("chart-compare");
+  var html = "";
+  models.forEach(function(x, i){
+    var v = x[m.key];
+    var pct = Math.max(2, Math.min(100, v / m.max * 100));
+    var color = i === 7 ? "#2f9e6e" : "#7fc9ad";
+    html += "<div class='bar-row'>" +
+      "<div class='bar-label'>" + x.name + "</div>" +
+      "<div class='bar-track'><div class='bar-fill' style='width:" + pct + "%;background:" + color + "'></div></div>" +
+      "<div class='bar-val'>" + v.toFixed(4) + "</div>" +
+    "</div>";
+  });
+  box.innerHTML = html;
+}
+renderChart("test_acc");
+
+document.querySelectorAll(".metric-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    document.querySelectorAll(".metric-btn").forEach(b=>b.classList.remove("active"));
+    btn.classList.add("active");
+    renderChart(btn.dataset.metric);
+  });
+});
+
+var fileInput = document.getElementById("file-input");
+document.getElementById("btn-pick").addEventListener("click", function(){fileInput.click();});
+fileInput.addEventListener("change", function(e){
+  var f = e.target.files[0];
+  if(!f) return;
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    var img = document.getElementById("preview");
+    img.src = ev.target.result;
+    img.style.display = "block";
+  };
+  reader.readAsDataURL(f);
+});
+
+var links = document.querySelectorAll("nav.tabs a");
+var sections = Array.prototype.map.call(links, function(a){return document.querySelector(a.getAttribute("href"));});
+window.addEventListener("scroll", function(){
+  var pos = window.scrollY + 80, idx = 0;
+  sections.forEach(function(s,i){ if(s && s.offsetTop<=pos) idx=i; });
+  links.forEach((a,i)=>a.classList.toggle("active", i===idx));
+});
+</script>
+</body>
+</html>
