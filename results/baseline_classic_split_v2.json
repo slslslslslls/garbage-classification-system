@@ -1,0 +1,48 @@
+{
+ "feature_dim": 630,
+ "n_train": 2819,
+ "n_val": 604,
+ "n_test": 605,
+ "cv": {
+  "HOG+Color+LogReg": {
+   "cv_acc_mean": 0.5253188046175424,
+   "cv_acc_std": 0.015262147435925869,
+   "cv_macro_f1_mean": 0.48775659083611345,
+   "cv_macro_f1_std": 0.0187441466740757
+  },
+  "HOG+Color+RF": {
+   "cv_acc_mean": 0.6608698734645438,
+   "cv_acc_std": 0.01343440901115,
+   "cv_macro_f1_mean": 0.5824980615765082,
+   "cv_macro_f1_std": 0.02037025374021262
+  },
+  "HOG+Color+kNN": {
+   "cv_acc_mean": 0.5551105836659833,
+   "cv_acc_std": 0.009539947374592704,
+   "cv_macro_f1_mean": 0.49676644814419396,
+   "cv_macro_f1_std": 0.014299484625743746
+  }
+ },
+ "holdout": [
+  {
+   "model": "HOG+Color+LogReg",
+   "test_acc": 0.49586776859504134,
+   "test_macro_f1": 0.4577914123400936,
+   "fit_seconds": 0.1
+  },
+  {
+   "model": "HOG+Color+RF",
+   "test_acc": 0.6991735537190082,
+   "test_macro_f1": 0.5984177150152084,
+   "fit_seconds": 4.4
+  },
+  {
+   "model": "HOG+Color+kNN",
+   "test_acc": 0.6,
+   "test_macro_f1": 0.5307034019652737,
+   "fit_seconds": 0.0
+  }
+ ],
+ "split_file": "split_v2.json",
+ "note": "传统基线仅使用普通样本，不含 hard_ 增强；test 划分取自 split-file"
+}

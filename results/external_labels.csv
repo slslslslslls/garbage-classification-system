@@ -1,0 +1,53 @@
+file,label,seen,note
+bag_school_right.png,clothes,0,unseen
+bag_vintage_wrong.png,clothes,1,hard_ seed/near-dup in data
+battery.jpg,battery,0,unseen
+battery_row.png,battery,1,hard_ seed/near-dup in data
+book_old_user.png,paper,1,hard_ seed/near-dup in data
+books_box_user.png,paper,1,hard_ seed/near-dup in data
+bottle_pile_beach_user.jpg,plastic,1,hard_ seed/near-dup in data
+bottle_pile_river_user.jpg,plastic,1,hard_ seed/near-dup in data
+bottle_pile_user.jpg,plastic,1,hard_ seed/near-dup in data
+can_crushed.jpg,metal,1,hard_ seed/near-dup in data
+foil_pouch_user.jpg,plastic,1,hard_ seed/near-dup in data
+medicine_bag_pills_user.png,medicine,1,hard_ seed/near-dup in data
+medicine_blister_white_user.png,medicine,0,unseen
+medicine_boxes_hand_user.png,medicine,1,hard_ seed/near-dup in data
+medicine_boxes_pile_user.png,medicine,1,hard_ seed/near-dup in data
+medicine_boxes_user.png,medicine,0,unseen
+medicine_capsules_user.png,medicine,0,unseen
+medicine_color_pills_user.png,medicine,0,unseen
+pens_pile_user.png,trash,1,hard_ seed/near-dup in data
+plastic_bottle_outdoor_user.png,plastic,0,unseen
+plastic_bottles_color_user.jpg,plastic,1,hard_ seed/near-dup in data
+plastic_bottles_outdoor_user.jpg,plastic,1,hard_ seed/near-dup in data
+shoes_broken_user.png,clothes,0,unseen
+stationery_set_user.png,trash,1,hard_ seed/near-dup in data
+takeout_box_user.png,plastic,1,hard_ seed/near-dup in data
+takeout_clear_user.png,plastic,1,hard_ seed/near-dup in data
+takeout_dirty_foam_user.png,trash,1,hard_ seed/near-dup in data
+takeout_dirty_green_user.png,trash,1,hard_ seed/near-dup in data
+tea_dry_right.png,food_waste,0,unseen
+tea_dry_spoon_user.png,food_waste,1,hard_ seed/near-dup in data
+tea_dry_user.png,food_waste,0,unseen
+tea_wet_user.png,food_waste,0,unseen
+tea_wet_wrong.png,food_waste,0,unseen
+v15new_clothes_01.jpg,clothes,0,unseen
+v15new_clothes_02.jpg,clothes,0,unseen
+v15new_clothes_03.jpg,clothes,0,unseen
+v15new_medicine_01.jpg,medicine,0,unseen
+v15new_medicine_02.jpg,medicine,0,unseen
+v15new_medicine_03.jpg,medicine,1,hard_ seed/near-dup in data
+v15new_medicine_04.jpg,medicine,1,hard_ seed/near-dup in data
+v15new_medicine_05.jpg,medicine,1,hard_ seed/near-dup in data
+v15new_medicine_06.jpg,medicine,0,unseen
+v15new_plastic_01.jpg,plastic,0,unseen
+v15new_plastic_02.jpg,plastic,0,unseen
+v15new_plastic_03.jpg,plastic,0,unseen
+v16new_plastic_foil_01.jpg,plastic,1,hard_ seed/near-dup in data
+v16new_plastic_foil_02.jpg,plastic,1,hard_ seed/near-dup in data
+v18new_plastic_pile_01.jpg,plastic,0,unseen
+v18new_plastic_pile_02.jpg,plastic,0,unseen
+v18new_plastic_pile_03.jpg,plastic,0,unseen
+banana_peel_user.png,food_waste,0,unseen v26 banana peel misjudged clothes
+apple_core_user.jpg,food_waste,0,unseen v26 apple core correct

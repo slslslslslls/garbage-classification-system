@@ -1,0 +1,69 @@
+{
+ "n_samples": 1467,
+ "per_class": 150,
+ "classes": [
+  "battery",
+  "cardboard",
+  "clothes",
+  "food_waste",
+  "glass",
+  "medicine",
+  "metal",
+  "paper",
+  "plastic",
+  "trash"
+ ],
+ "HOG+HSV": {
+  "k-means": {
+   "ARI": 0.0869,
+   "NMI": 0.1862,
+   "ACC": 0.2727,
+   "silhouette": 0.0557,
+   "davies_bouldin": 3.1092,
+   "seconds": 1.6
+  },
+  "GMM": {
+   "ARI": 0.0438,
+   "NMI": 0.1552,
+   "ACC": 0.2474,
+   "silhouette": -0.0146,
+   "davies_bouldin": 3.5163,
+   "seconds": 0.1
+  },
+  "层次聚类(Ward)": {
+   "ARI": 0.0843,
+   "NMI": 0.1579,
+   "ACC": 0.2488,
+   "silhouette": 0.0226,
+   "davies_bouldin": 3.4402,
+   "seconds": 0.1
+  }
+ },
+ "CNN_embedding": {
+  "k-means": {
+   "ARI": 0.936,
+   "NMI": 0.9319,
+   "ACC": 0.9707,
+   "silhouette": 0.2112,
+   "davies_bouldin": 1.7567,
+   "seconds": 0.1
+  },
+  "GMM": {
+   "ARI": 0.7264,
+   "NMI": 0.8377,
+   "ACC": 0.8787,
+   "silhouette": 0.1752,
+   "davies_bouldin": 2.0968,
+   "seconds": 0.1
+  },
+  "层次聚类(Ward)": {
+   "ARI": 0.9314,
+   "NMI": 0.9312,
+   "ACC": 0.9686,
+   "silhouette": 0.2085,
+   "davies_bouldin": 1.7738,
+   "seconds": 0.1
+  }
+ },
+ "note": "聚类为无监督任务，ARI/NMI/ACC 用真实标签做外部评价；silhouette/DBI 为内部指标"
+}
