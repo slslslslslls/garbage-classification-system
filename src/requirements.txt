@@ -1,0 +1,11 @@
+# 注意：torch / torchvision 请按 README.md 中的命令单独安装（需要指定 CPU 或 CUDA 源）
+numpy
+pandas
+matplotlib
+scikit-learn
+pillow
+gradio
+
+# OCR 文字识别（药品盒/易拉罐/外卖餐盒/纸箱等包装文字，辅助视觉分类）
+# RapidOCR 为 ONNX 版，中文模型随包自带、CPU 可跑
+rapidocr-onnxruntime
