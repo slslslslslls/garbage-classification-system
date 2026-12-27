@@ -1,0 +1,56 @@
+{
+ "n_samples": 605,
+ "HOG+HSV": {
+  "k-means": {
+   "ARI": 0.1096,
+   "NMI": 0.2553,
+   "ACC": 0.3207,
+   "silhouette": 0.0718,
+   "davies_bouldin": 2.8136,
+   "seconds": 1.4
+  },
+  "GMM": {
+   "ARI": 0.0772,
+   "NMI": 0.2226,
+   "ACC": 0.2744,
+   "silhouette": 0.0292,
+   "davies_bouldin": 3.6822,
+   "seconds": 0.0
+  },
+  "层次聚类(Ward)": {
+   "ARI": 0.1061,
+   "NMI": 0.2631,
+   "ACC": 0.319,
+   "silhouette": 0.0533,
+   "davies_bouldin": 2.9517,
+   "seconds": 0.0
+  }
+ },
+ "CNN_embedding": {
+  "k-means": {
+   "ARI": 0.7578,
+   "NMI": 0.8089,
+   "ACC": 0.8347,
+   "silhouette": 0.1908,
+   "davies_bouldin": 2.0026,
+   "seconds": 0.0
+  },
+  "GMM": {
+   "ARI": 0.6056,
+   "NMI": 0.7336,
+   "ACC": 0.7455,
+   "silhouette": 0.1632,
+   "davies_bouldin": 2.3476,
+   "seconds": 0.0
+  },
+  "层次聚类(Ward)": {
+   "ARI": 0.6174,
+   "NMI": 0.7573,
+   "ACC": 0.7504,
+   "silhouette": 0.1681,
+   "davies_bouldin": 2.1967,
+   "seconds": 0.0
+  }
+ },
+ "note": "仅用 v3 测试集（未参与训练）做聚类；聚类无绝对最优，指标仅用于两种表示的比较"
+}

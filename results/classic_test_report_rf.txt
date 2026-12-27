@@ -1,0 +1,16 @@
+              precision    recall  f1-score   support
+
+     battery     0.7470    0.8986    0.8158        69
+   cardboard     0.8113    0.7049    0.7544        61
+     clothes     0.4167    0.2632    0.3226        38
+  food_waste     0.6923    0.4091    0.5143        22
+       glass     0.7465    0.7067    0.7260        75
+    medicine     0.0000    0.0000    0.0000        18
+       metal     0.7500    0.5821    0.6555        67
+       paper     0.6107    0.9579    0.7459        95
+     plastic     0.7317    0.7595    0.7453        79
+       trash     0.7179    0.6914    0.7044        81
+
+    accuracy                         0.6992       605
+   macro avg     0.6224    0.5973    0.5984       605
+weighted avg     0.6815    0.6992    0.6794       605

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 数据与权重（不纳入仓库）
+data/
+checkpoints/
+external_test/
+splits/*.json
+*.pth
+*.npz
+
+# 二进制素材（结果图 / 数据集图片）
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.webp
+
+# 文档压缩包
+*.zip
+*.docx
